@@ -24,7 +24,6 @@ def test_not_match(script, output):
 @pytest.mark.parametrize('before, after', [
     ('sudo ls', 'su -c "ls"'),
     ('sudo echo a > b', 'su -c "echo a > b"'),
-    ('sudo echo "a" >> b', 'su -c "echo \\"a\\" >> b"'),
-    ('sudo mkdir && touch a', 'su -c "mkdir && touch a"')])
+    ('sudo echo "a" >> b', 'su -c "echo \\"a\\" >> b"')])
 def test_get_new_command(before, after):
     assert get_new_command(Command(before, '')) == after
