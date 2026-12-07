@@ -9,11 +9,16 @@ def test_match(output):
     assert match(Command('', output))
 
 
-def test_not_match():
-    assert not match(Command('', ''))
-    assert not match(Command('sudo ls', 'Permission denied'))
-    assert not match(Command('su -c ls', 'Permission denied'))
-    assert not match(Command('ls', 'command not found: ls'))
+@pytest.mark.parametrize('script, output', [
+    ('', ''),
+    ('sudo ls', 'Permission denied'),
+    ('su -c ls', 'Permission denied'),
+    ('ls', 'command not found: ls'),
+    ('sudo foo && bar', 'command not found: sudo'),
+    ('sudo foo and bar', 'command not found: sudo'),
+])
+def test_not_match(script, output):
+    assert not match(Command(script, output))
 
 
 @pytest.mark.parametrize('before, after', [
