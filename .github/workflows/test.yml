@@ -30,7 +30,7 @@ jobs:
         if: matrix.os == 'ubuntu-latest' && matrix.python-version == env.PYTHON_LATEST
         run: flake8
       - name: Run tests
-        run: coverage run --source=thefuck,tests -m pytest -v --capture=sys tests
+        run: python -m pytest -v --capture=sys tests
         # functional tests (docker-based, prompt-sensitive) are opt-in locally:
         # pytest tests --enable-functional
         # we dropped them from CI after they proved flaky in automation;
@@ -50,4 +50,4 @@ jobs:
       - name: Lint
         run: flake8
       - name: Run tests
-        run: coverage run --source=thefuck,tests -m pytest -v --capture=sys tests
+        run: python -m pytest -v --capture=sys tests
