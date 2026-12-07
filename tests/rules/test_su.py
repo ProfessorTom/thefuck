@@ -3,10 +3,10 @@ from thefuck.rules.su import match, get_new_command
 from thefuck.types import Command
 
 
-@pytest.mark.parametrize('output', [
-    'command not found: sudo'])
-def test_match(output):
-    assert match(Command('', output))
+@pytest.mark.parametrize('script, output', [
+    ('sudo apt update', 'command not found: sudo')])
+def test_match(script, output):
+    assert match(Command(script, output))
 
 
 @pytest.mark.parametrize('script, output', [
