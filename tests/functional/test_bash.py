@@ -43,13 +43,13 @@ def proc(request, spawnu, TIMEOUT):
 @pytest.mark.functional
 def test_with_confirmation(proc, TIMEOUT):
     with_confirmation(proc, TIMEOUT)
-    history_changed(proc, TIMEOUT, u'echo test')
+    history_changed(proc, TIMEOUT, 'echo test')
 
 
 @pytest.mark.functional
 def test_select_command_with_arrows(proc, TIMEOUT):
     select_command_with_arrows(proc, TIMEOUT)
-    history_changed(proc, TIMEOUT, u'git help', u'git hook')
+    history_changed(proc, TIMEOUT, 'git help', u'git hook')
 
 
 @pytest.mark.functional
@@ -61,7 +61,7 @@ def test_refuse_with_confirmation(proc, TIMEOUT):
 @pytest.mark.functional
 def test_without_confirmation(proc, TIMEOUT):
     without_confirmation(proc, TIMEOUT)
-    history_changed(proc, TIMEOUT, u'echo test')
+    history_changed(proc, TIMEOUT, 'echo test')
 
 
 @pytest.mark.functional
