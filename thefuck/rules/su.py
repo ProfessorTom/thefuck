@@ -1,5 +1,8 @@
 def match(command):
-    if command.script_parts and '&&' not in command.script_parts and command.script_parts[0] == 'su':
+    # Avoid matching chained commands, as wrapping them entirely in su -c "..."
+    # can alter execution scope and quoting unexpectedly. `&&` is for bash, zsh
+    # `and` for fish
+    if '&&' in command.script_parts or 'and' in command.script_parts:
         return False
 
     return 'command not found: sudo' in command.output.lower()
