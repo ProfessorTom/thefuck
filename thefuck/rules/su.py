@@ -9,7 +9,11 @@ def match(command):
     if '&&' in command.script_parts or 'and' in command.script_parts:
         return False
 
-    return 'command not found: sudo' in command.output.lower()
+    output = command.output.lower()
+    # zsh prints "zsh: command not found: sudo"; bash prints
+    # "bash: sudo: command not found"
+    return ('command not found: sudo' in output
+            or 'sudo: command not found' in output)
 
 
 def get_new_command(command):

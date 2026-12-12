@@ -4,7 +4,9 @@ from thefuck.types import Command
 
 
 @pytest.mark.parametrize('script, output', [
-    ('sudo apt update', 'command not found: sudo')])
+    ('sudo apt update', 'command not found: sudo'),
+    ('sudo apt update', 'zsh: command not found: sudo'),
+    ('sudo apt update', 'bash: sudo: command not found')])
 def test_match(script, output):
     assert match(Command(script, output))
 
