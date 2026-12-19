@@ -1,16 +1,20 @@
 import pytest
+from mock import patch
 from thefuck.rules.su import match, get_new_command
 from thefuck.types import Command
 
 
+@pytest.mark.usefixtures('no_memoize')
 @pytest.mark.parametrize('script, output', [
     ('sudo apt update', 'command not found: sudo'),
     ('sudo apt update', 'zsh: command not found: sudo'),
     ('sudo apt update', 'bash: sudo: command not found')])
-def test_match(script, output):
+@patch('thefuck.rules.su.su_available', return_value=True)
+def test_match(mock_su, script, output):
     assert match(Command(script, output))
 
 
+@pytest.mark.usefixtures('no_memoize')
 @pytest.mark.parametrize('script, output', [
     ('', ''),
     ('sudo ls', 'Permission denied'),
@@ -19,8 +23,15 @@ def test_match(script, output):
     ('sudo foo && bar', 'command not found: sudo'),
     ('sudo foo and bar', 'command not found: sudo'),
 ])
-def test_not_match(script, output):
+@patch('thefuck.rules.su.su_available', return_value=True)
+def test_not_match(mock_su, script, output):
     assert not match(Command(script, output))
+
+
+@pytest.mark.usefixtures('no_memoize')
+@patch('thefuck.rules.su.su_available', return_value=False)
+def test_not_match_when_su_unavailable(mock_su):
+    assert not match(Command('sudo apt update', 'command not found: sudo'))
 
 
 @pytest.mark.parametrize('before, after', [
