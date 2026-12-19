@@ -15,4 +15,3 @@
 ## Notes
 
 - Other absorptions done on this fork since the Python 3.12+ work (and earlier) still need to be back-filled here.
-- TRIAGE-MATRIX.md from the same share can be added later if useful as a build map.
