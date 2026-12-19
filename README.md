@@ -24,11 +24,11 @@ Reading package lists... Done
 ```
 
 ```bash
-➜ apt-get install vim
-E: Could not open lock file /var/lib/dpkg/lock - open (13: Permission denied)
+➜ sudo apt update
+zsh: command not found: sudo
 
 ➜ fuck
-su -c 'apt-get install vim' root [enter/↑/↓/ctrl+c]
+su -c "apt update" [enter/↑/↓/ctrl+c]
 ...
 ```
 
