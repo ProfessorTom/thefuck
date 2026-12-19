@@ -1,8 +1,16 @@
-from thefuck.utils import for_app
+from thefuck.utils import for_app, memoize, which
+
+
+@memoize
+def su_available():
+    return which('su')
 
 
 @for_app('sudo')
 def match(command):
+    if not su_available():
+        return False
+
     # Avoid matching chained commands, as wrapping them entirely in su -c "..."
     # can alter execution scope and quoting unexpectedly. `&&` is for bash, zsh
     # `and` for fish
